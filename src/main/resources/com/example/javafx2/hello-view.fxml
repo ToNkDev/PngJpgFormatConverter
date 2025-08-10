@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.image.Image?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.text.Text?>
+<HBox alignment="TOP_LEFT" prefHeight="350.0" prefWidth="400.0" spacing="15.0"
+      styleClass="root" stylesheets="@styles.css"
+      xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.javafx2.HelloController">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <!-- Side menu VBox -->
+    <VBox fx:id="inputContainer" spacing="10" prefWidth="180" styleClass="side-menu">
+        <Text text="Input Image"></Text>
+        <Button text="Choose img" onAction="#onImgChooseBtn"></Button>
+        <CheckBox fx:id="i_png" mnemonicParsing="false" onAction="#onInputCheckBoxAct" text="png" styleClass="side-menu-checkbox"/>
+        <CheckBox fx:id="i_jpg" mnemonicParsing="false" onAction="#onInputCheckBoxAct" text="jpg" styleClass="side-menu-checkbox"/>
+    </VBox>
+    <VBox fx:id="outputContainer" spacing="10" prefWidth="180" styleClass="side-menu">
+        <Text text="Output format"></Text>
+        <CheckBox fx:id="o_png" mnemonicParsing="false" onAction="#onInputCheckBoxAct" text="png" styleClass="side-menu-checkbox"/>
+        <CheckBox fx:id="o_jpg" mnemonicParsing="false" onAction="#onInputCheckBoxAct" text="jpg" styleClass="side-menu-checkbox"/>
+    </VBox>
+
+    <!-- Content area VBox -->
+    <VBox HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="15" styleClass="content-area">
+        <Label text="Wcisnij cos" fx:id="lbl" styleClass="content-label"/>
+        <ImageView fx:id="ImgView" styleClass="imgView" fitWidth="200" fitHeight="200" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image  url="@images/images.png"/>
+            </image>
+        </ImageView>
+        <VBox styleClass="btnContainer" fx:id="btnContainer" spacing="15" prefHeight="150" prefWidth="100">
+            <Button onAction="#onConvertBtn" styleClass="convBtn" text="Convert" fx:id="convBtn"></Button>
+        </VBox>
+    </VBox>
+</HBox>

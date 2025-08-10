@@ -1,0 +1,40 @@
+.root {
+    -fx-background-color: #0D5C63;
+    -fx-text-fill: white;
+}
+
+/* Side menu styling */
+.side-menu {
+    -fx-background-color: #2b2b2b;
+    -fx-padding: 15;
+    -fx-border-color: #444444;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+.btnContainer{
+    -fx-alignment: center;
+}
+/* CheckBoxes inside side menu */
+.side-menu-checkbox {
+    -fx-font-size: 14px;
+    -fx-padding: 10 0 10 10;
+    -fx-text-fill: #eeeeee;
+}
+
+/* Content area */
+.content-area {
+    -fx-background-color: #1e1e1e;
+    -fx-padding: 25;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-alignment: center;
+}
+.imgView{
+    -fx-border-radius: 5
+}
+/* Label inside content */
+.content-label {
+    -fx-font-size: 18px;
+    -fx-text-fill: #ffffff;
+}
