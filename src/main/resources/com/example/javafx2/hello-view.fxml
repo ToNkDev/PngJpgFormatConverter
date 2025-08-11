@@ -1,44 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.image.Image?>
 
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.text.Text?>
-<HBox alignment="TOP_LEFT" prefHeight="350.0" prefWidth="400.0" spacing="15.0"
-      styleClass="root" stylesheets="@styles.css"
-      xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.example.javafx2.HelloController">
+<HBox alignment="TOP_LEFT" prefHeight="350.0" prefWidth="400.0" spacing="15.0" styleClass="root" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.javafx2.HelloController">
 
     <padding>
-        <Insets top="15" right="15" bottom="15" left="15"/>
+        <Insets bottom="15" left="15" right="15" top="15" />
     </padding>
 
     <!-- Side menu VBox -->
-    <VBox fx:id="inputContainer" spacing="10" prefWidth="180" styleClass="side-menu">
-        <Text text="Input Image"></Text>
-        <Button text="Choose img" onAction="#onImgChooseBtn"></Button>
-        <CheckBox fx:id="i_png" mnemonicParsing="false" onAction="#onInputCheckBoxAct" text="png" styleClass="side-menu-checkbox"/>
-        <CheckBox fx:id="i_jpg" mnemonicParsing="false" onAction="#onInputCheckBoxAct" text="jpg" styleClass="side-menu-checkbox"/>
+    <VBox fx:id="inputContainer" prefWidth="180" spacing="10" styleClass="side-menu">
+        <Text styleClass="whiteText" text="Input Image" />
+        <Button onAction="#onImgChooseBtn" text="Choose img" />
+        <CheckBox fx:id="i_png" mnemonicParsing="false" onAction="#onInputCheckBoxAct" styleClass="side-menu-checkbox" text="png" />
+        <CheckBox fx:id="i_jpg" mnemonicParsing="false" onAction="#onInputCheckBoxAct" styleClass="side-menu-checkbox" text="jpg" />
     </VBox>
-    <VBox fx:id="outputContainer" spacing="10" prefWidth="180" styleClass="side-menu">
-        <Text text="Output format"></Text>
-        <CheckBox fx:id="o_png" mnemonicParsing="false" onAction="#onInputCheckBoxAct" text="png" styleClass="side-menu-checkbox"/>
-        <CheckBox fx:id="o_jpg" mnemonicParsing="false" onAction="#onInputCheckBoxAct" text="jpg" styleClass="side-menu-checkbox"/>
+    <VBox fx:id="outputContainer" prefWidth="180" spacing="10" styleClass="side-menu">
+        <Text styleClass="whiteText" text="Output format" />
+        <CheckBox fx:id="o_png" mnemonicParsing="false" onAction="#onInputCheckBoxAct" styleClass="side-menu-checkbox" text="png" />
+        <CheckBox fx:id="o_jpg" mnemonicParsing="false" onAction="#onInputCheckBoxAct" styleClass="side-menu-checkbox" text="jpg" />
     </VBox>
 
     <!-- Content area VBox -->
-    <VBox HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="15" styleClass="content-area">
-        <Label text="Wcisnij cos" fx:id="lbl" styleClass="content-label"/>
-        <ImageView fx:id="ImgView" styleClass="imgView" fitWidth="200" fitHeight="200" pickOnBounds="true" preserveRatio="true">
+    <VBox alignment="CENTER_LEFT" spacing="15" styleClass="content-area" HBox.hgrow="ALWAYS">
+        <Label fx:id="lbl" styleClass="whiteText" text="Choose an image" />
+        <ImageView fx:id="ImgView" fitHeight="200" fitWidth="200" pickOnBounds="true" preserveRatio="true" styleClass="imgView">
             <image>
-                <Image  url="@images/images.png"/>
+                <Image url="@images/placeholder.png" />
             </image>
         </ImageView>
-        <VBox styleClass="btnContainer" fx:id="btnContainer" spacing="15" prefHeight="150" prefWidth="100">
-            <Button onAction="#onConvertBtn" styleClass="convBtn" text="Convert" fx:id="convBtn"></Button>
+        <VBox fx:id="btnContainer" prefHeight="150" prefWidth="100" spacing="15" styleClass="btnContainer">
+            <Button fx:id="convBtn" onAction="#onConvertBtn" styleClass="convBtn" text="Convert" />
         </VBox>
     </VBox>
 </HBox>
